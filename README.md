@@ -7,6 +7,22 @@ DeployDesk is a full-stack MERN application designed to provide a centralized da
 It offers an organized interface for developers to oversee project operations, monitor deployment statuses, manage incidents, and gain insights through a unified dashboard.
 
 ## Features
+## Application Screenshots
+
+### Dashboard
+![DeployDesk Dashboard](screenshots/dashboard.png)
+
+### Project Management
+![Projects](screenshots/projects.png)
+
+### Deployment Management
+![Deployments](screenshots/deployments.png)
+
+### Incident Management
+![Incidents](screenshots/incidents.png)
+
+### Activity Tracking
+![Activities](screenshots/activities.png)
 
 ### 1. Dashboard
 - Centralized overview of project operations.
