@@ -1,0 +1,146 @@
+
+/* ==========================================
+   TABLE WRAPPER
+========================================== */
+
+.data-table-wrapper {
+    width: 100%;
+    overflow: hidden;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.data-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th {
+    padding: 15px 20px;
+
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid var(--border-color);
+
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 17px 20px;
+
+    border-bottom: 1px solid var(--border-color);
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ==========================================
+   ROW HOVER
+========================================== */
+
+.data-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+    background: rgba(139, 92, 246, 0.035);
+}
+
+.data-table tbody tr.clickable-row {
+    cursor: pointer;
+}
+
+.data-table tbody tr.clickable-row:hover {
+    background: rgba(139, 92, 246, 0.07);
+}
+
+
+/* ==========================================
+   LOADING STATE
+========================================== */
+
+.table-loading {
+    min-height: 180px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.table-loading svg {
+    color: var(--primary);
+    animation: table-spin 1s linear infinite;
+}
+
+@keyframes table-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.table-empty {
+    min-height: 180px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: var(--text-muted);
+}
+
+.table-empty svg {
+    opacity: 0.45;
+}
+
+.table-empty p {
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .data-table th,
+    .data-table td {
+        padding: 13px 15px;
+    }
+
+}

@@ -1,0 +1,251 @@
+/* ==========================================
+   DEPLOYDESK - ORGANIC STAT CARDS
+========================================== */
+
+.stat-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: 22px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* ==========================================
+   MATCHING ORGANIC BACKGROUND BLOBS
+========================================== */
+
+.stat-card::before,
+.stat-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+
+    background: var(--stat-blob-color, #A78BFA);
+
+    transition:
+        transform 0.5s ease,
+        opacity 0.4s ease;
+}
+
+/* Top-right blob */
+
+.stat-card::before {
+    width: 175px;
+    height: 155px;
+
+    top: -85px;
+    right: -65px;
+
+    border-radius: 42% 58% 63% 37% / 44% 40% 60% 56%;
+
+    opacity: 0.16;
+    filter: blur(2px);
+}
+
+/* Bottom-middle blob */
+
+.stat-card::after {
+    width: 115px;
+    height: 105px;
+
+    bottom: -65px;
+    left: 38%;
+
+    border-radius: 63% 37% 42% 58% / 55% 44% 56% 45%;
+
+    opacity: 0.09;
+    filter: blur(3px);
+}
+
+/* ==========================================
+   CARD COLOUR VARIANTS
+   Both blobs use the SAME colour
+========================================== */
+
+.stat-purple {
+    --stat-blob-color: #A78BFA;
+}
+
+.stat-blue {
+    --stat-blob-color: #60A5FA;
+}
+
+.stat-green {
+    --stat-blob-color: #4ADE80;
+}
+
+.stat-red {
+    --stat-blob-color: #FB7185;
+}
+
+.stat-orange {
+    --stat-blob-color: #FB923C;
+}
+
+/* ==========================================
+   HOVER / HIGHLIGHT EFFECT
+========================================== */
+
+.stat-card:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--border-hover);
+
+    box-shadow:
+        var(--shadow-card),
+        0 8px 25px rgba(167, 139, 250, 0.08);
+}
+
+.stat-card:hover::before {
+    transform: translate(-10px, 8px) rotate(12deg) scale(1.12);
+    opacity: 0.23;
+}
+
+.stat-card:hover::after {
+    transform: translate(10px, -8px) rotate(-10deg) scale(1.12);
+    opacity: 0.16;
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.stat-card-header,
+.stat-card-value,
+.stat-card-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================
+   CARD HEADER
+========================================== */
+
+.stat-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.stat-card-title {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ==========================================
+   ICON
+========================================== */
+
+.stat-card-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+}
+
+.stat-purple .stat-card-icon {
+    color: var(--primary);
+    background: rgba(139, 92, 246, 0.13);
+}
+
+.stat-blue .stat-card-icon {
+    color: var(--secondary);
+    background: rgba(56, 189, 248, 0.13);
+}
+
+.stat-green .stat-card-icon {
+    color: var(--success);
+    background: rgba(34, 197, 94, 0.13);
+}
+
+.stat-red .stat-card-icon {
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.13);
+}
+
+.stat-orange .stat-card-icon {
+    color: var(--warning);
+    background: rgba(249, 115, 22, 0.13);
+}
+
+/* ==========================================
+   CARD VALUE
+========================================== */
+
+.stat-card-value {
+    color: var(--text-primary);
+
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+
+    margin-bottom: 16px;
+}
+
+/* ==========================================
+   CARD FOOTER
+========================================== */
+
+.stat-card-footer {
+    min-height: 18px;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.stat-card-change {
+    color: var(--success);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stat-card-description {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-card-value {
+        font-size: 27px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-card,
+    .stat-card::before,
+    .stat-card::after {
+        transition: none;
+    }
+}

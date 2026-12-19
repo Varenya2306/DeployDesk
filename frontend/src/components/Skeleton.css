@@ -1,0 +1,116 @@
+
+/* ==========================================
+   BASE SKELETON
+========================================== */
+
+.skeleton {
+    display: block;
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        90deg,
+        var(--bg-card-hover) 25%,
+        rgba(148, 163, 184, 0.12) 50%,
+        var(--bg-card-hover) 75%
+    );
+
+    background-size: 200% 100%;
+
+    animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   SKELETON CARD
+========================================== */
+
+.skeleton-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    padding: 22px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.skeleton-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* ==========================================
+   SKELETON TABLE
+========================================== */
+
+.skeleton-table {
+    width: 100%;
+    overflow: hidden;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.skeleton-table-row {
+    min-height: 58px;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 20px;
+
+    padding: 14px 20px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.skeleton-table-row:last-child {
+    border-bottom: none;
+}
+
+
+/* ==========================================
+   SHIMMER ANIMATION
+========================================== */
+
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+    .skeleton-card {
+        padding: 18px;
+    }
+
+    .skeleton-table-row {
+        gap: 12px;
+        padding: 14px;
+    }
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+    }
+}

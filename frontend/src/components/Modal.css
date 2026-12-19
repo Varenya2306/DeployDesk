@@ -1,0 +1,262 @@
+/* ==========================================
+   MODAL OVERLAY
+========================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: rgba(2, 6, 18, 0.78);
+    backdrop-filter: blur(8px);
+
+    animation: modal-fade-in 0.2s ease;
+}
+
+
+/* ==========================================
+   MODAL CONTAINER
+========================================== */
+
+.modal-container {
+    width: 100%;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+    overflow: hidden;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
+
+    animation: modal-slide-in 0.25s ease;
+}
+
+.modal-small {
+    max-width: 420px;
+}
+
+.modal-medium {
+    max-width: 580px;
+}
+
+.modal-large {
+    max-width: 760px;
+}
+
+
+/* ==========================================
+   MODAL HEADER
+========================================== */
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+
+    flex-shrink: 0;
+
+    padding: 24px;
+
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-card);
+}
+
+.modal-header h2 {
+    color: var(--text-primary);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+
+    margin: 0 0 6px;
+}
+
+.modal-header p {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* ==========================================
+   CLOSE BUTTON
+========================================== */
+
+.modal-close {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--bg-card-hover);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    color: var(--text-secondary);
+    cursor: pointer;
+
+    transition: var(--transition-normal);
+}
+
+.modal-close:hover {
+    color: var(--text-primary);
+    border-color: var(--primary);
+    background: rgba(139, 92, 246, 0.12);
+}
+
+
+/* ==========================================
+   MODAL BODY - INDEPENDENT SCROLLING
+========================================== */
+
+.modal-body {
+    flex: 1 1 auto;
+
+    min-height: 0;
+    min-width: 0;
+
+    padding: 24px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+    scrollbar-color: #A78BFA transparent;
+}
+
+/* Chrome, Edge and Safari */
+
+.modal-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: rgba(167, 139, 250, 0.55);
+    border-radius: 20px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.8);
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes modal-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modal-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .modal-overlay {
+        padding: 12px;
+        align-items: center;
+    }
+
+    .modal-container {
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        border-radius: 14px;
+    }
+
+    .modal-header,
+    .modal-body {
+        padding: 18px;
+    }
+
+    .modal-header h2 {
+        font-size: 17px;
+    }
+
+}
+
+
+/* ==========================================
+   SHORT SCREEN SUPPORT
+========================================== */
+
+@media (max-height: 650px) {
+
+    .modal-overlay {
+        align-items: flex-start;
+    }
+
+    .modal-container {
+        margin: auto 0;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+
+    .modal-header,
+    .modal-body {
+        padding: 16px 20px;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .modal-overlay,
+    .modal-container {
+        animation: none;
+    }
+
+}

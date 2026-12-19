@@ -1,0 +1,91 @@
+
+/* ==========================================
+   EMPTY STATE CONTAINER
+========================================== */
+
+.empty-state {
+    min-height: 280px;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: var(--bg-card);
+    border: 1px dashed var(--border-hover);
+    border-radius: var(--radius-lg);
+}
+
+
+/* ==========================================
+   EMPTY STATE ICON
+========================================== */
+
+.empty-state-icon {
+    width: 68px;
+    height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--primary);
+
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.18);
+    border-radius: 20px;
+}
+
+
+/* ==========================================
+   EMPTY STATE CONTENT
+========================================== */
+
+.empty-state-content {
+    max-width: 360px;
+}
+
+.empty-state-content h3 {
+    color: var(--text-primary);
+
+    font-size: 17px;
+    font-weight: 650;
+
+    margin-bottom: 8px;
+}
+
+.empty-state-content p {
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .empty-state {
+        min-height: 240px;
+        padding: 25px 16px;
+    }
+
+    .empty-state-icon {
+        width: 58px;
+        height: 58px;
+    }
+
+    .empty-state-content h3 {
+        font-size: 15px;
+    }
+
+}
