@@ -6,7 +6,6 @@ DeployDesk is a full-stack MERN application designed to provide a centralized da
 
 It offers an organized interface for developers to oversee project operations, monitor deployment statuses, manage incidents, and gain insights through a unified dashboard.
 
-## Features
 ## Application Screenshots
 
 ### Dashboard
@@ -23,6 +22,8 @@ It offers an organized interface for developers to oversee project operations, m
 
 ### Activity Tracking
 ![Activities](screenshots/activities.png)
+
+## Features
 
 ### 1. Dashboard
 - Centralized overview of project operations.
@@ -105,7 +106,6 @@ DeployDesk/
 │   │   ├── incidentRoutes.js
 │   │   └── projectRoutes.js
 │   │
-│   ├── .env
 │   ├── package.json
 │   └── server.js
 │
@@ -123,6 +123,7 @@ DeployDesk/
 │   ├── package.json
 │   └── index.html
 │
+├── screenshots/
 ├── .gitignore
 └── README.md
 ```
@@ -242,7 +243,65 @@ The backend exposes the following REST API modules:
 | Activities | `/api/activities` | Activity tracking |
 | Dashboard | `/api/dashboard` | Dashboard information |
 
-The API supports HTTP operations including GET, POST, PUT, PATCH, and DELETE through the frontend API service.
+The backend provides REST endpoints for the application's management operations, while the frontend API service handles communication with the backend.
+
+## Testing and Verification
+
+The following checks were performed during development:
+
+- Verified the frontend and backend integration.
+- Checked major application workflows, including Dashboard, Projects, Deployments, Incidents, Activities, and Settings.
+- Started the backend successfully and verified its root API response.
+- Generated a production build of the React frontend.
+- Checked Git repository status and confirmed that environment files and dependency folders were excluded from version control.
+
+### Known Limitations
+
+- Deployment management currently focuses on maintaining deployment records and statuses; actual cloud deployment execution is not integrated.
+- Authentication and role-based access control are not implemented.
+- Automated unit and integration test suites are not currently included.
+- Advanced CI/CD integration and real-time monitoring are planned enhancements.
+
+## Code0 – AI Development Experience
+
+During the development of DeployDesk, I used the **Code0 VS Code Extension** as an AI-assisted development and review tool. It helped me understand the project structure, analyse implementation quality, review API integration, and evaluate the application against the technical assessment requirements.
+
+### Development Activities Using Code0
+
+**1. Repository Structure Analysis**
+- Used Code0 to examine the repository structure and understand the separation between the React frontend and Express backend.
+- Explored the project architecture using the Git Tree and Graph views.
+- Independently checked the actual repository structure rather than relying entirely on AI-generated observations.
+
+**2. Backend API and Security Review**
+- Used Code0 to analyse Express routes, controllers, MongoDB models, database configuration, and API services.
+- Reviewed CRUD operations, request handling, validation, and potential security improvements.
+- Evaluated the recommendations against the existing backend implementation.
+
+**3. Frontend Architecture Review**
+- Used Code0 to inspect React pages, reusable components, API integration, and styling.
+- Reviewed component structure, state management, error handling, and potential UI improvements.
+- Compared the observations with the existing frontend implementation.
+
+**4. API Testing and Verification**
+- Used Code0 during API testing to assist with examining backend API behaviour and integration.
+- Checked the backend and frontend implementation to understand whether the application workflows were functioning as expected.
+- Independently verified the application through frontend and backend checks.
+
+**5. Overall Technical Assessment**
+- Used Code0 to review the application against the technical assessment requirements.
+- Evaluated architecture, CRUD functionality, frontend-backend integration, error handling, documentation, and potential limitations.
+- Used the review as guidance for final verification and submission preparation.
+
+### Independent Verification and AI Usage
+
+Code0 was used as an assistant for code analysis, technical reviews, and API testing. Its recommendations were treated as suggestions rather than automatically accepted changes.
+
+I independently checked the existing frontend and backend implementation and verified the application's major workflows. I also performed a production build of the frontend, started the backend successfully, and checked the backend root API response.
+
+The Code0 review sessions documented above were primarily analysis-oriented; no code modifications were made through those review sessions. This helped me evaluate AI-generated feedback critically while maintaining an understanding of the application's implementation.
+
+**Key takeaway:** Code0 supported my development and testing process, while the implementation, verification, and final decisions remained under my responsibility.
 
 ## Available Scripts
 
